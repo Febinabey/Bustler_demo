@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Bustler AI-Assisted Bustle Creation - Create professional service listings with AI-powered content generation">
+  <title>Bustler — AI-Assisted Bustle Creation</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container" id="app">
+
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="appHeader">
+      <button class="header-close" id="headerCloseBtn" aria-label="Close">✕</button>
+      <div class="header-title">
+        <h1>Create Bustle</h1>
+        <div class="step-label" id="stepLabelHeader">Step 1 of 4</div>
+      </div>
+    </header>
+
+    <!-- ========== STEP INDICATOR ========== -->
+    <nav class="step-indicator" id="stepIndicator">
+      <div class="step-item active" data-step="1" id="stepItem1">
+        <div class="step-circle active" id="stepCircle1">1</div>
+        <span class="step-label-text">Bustle Basics</span>
+      </div>
+      <div class="step-item" data-step="2" id="stepItem2">
+        <div class="step-circle inactive" id="stepCircle2">2</div>
+        <span class="step-label-text">Pricing & Duration</span>
+      </div>
+      <div class="step-item" data-step="3" id="stepItem3">
+        <div class="step-circle inactive" id="stepCircle3">3</div>
+        <span class="step-label-text">Payment Plan</span>
+      </div>
+      <div class="step-item" data-step="4" id="stepItem4">
+        <div class="step-circle inactive" id="stepCircle4">4</div>
+        <span class="step-label-text">Final Details</span>
+      </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="step-progress-bar">
+      <div class="step-progress-fill" id="progressFill" style="width: 25%"></div>
+    </div>
+
+    <!-- ========== STEP 1: Bustle Basics ========== -->
+    <div class="form-content step-panel active" id="step1" data-step="1">
+      <div class="section-header">
+        <h2>Bustle Basics</h2>
+        <p>Tell us about your bustle</p>
+      </div>
+
+      <!-- Generate with AI Button -->
+      <div class="ai-generate-section">
+        <button class="ai-generate-btn" id="aiGenerateBtn" type="button">
+          <span class="ai-icon">🤖</span>
+          Generate with AI
+          <span class="ai-sparkle">✨</span>
+        </button>
+        <p class="ai-generate-subtitle">Let AI craft your bustle listing in seconds</p>
+      </div>
+
+      <div class="form-group">
+        <label>Bustle Title <span class="required">*</span></label>
+        <input type="text" id="bustleTitle" placeholder="e.g., Professional House Cleaning" maxlength="80">
+        <div class="char-count"><span id="titleCharCount">0</span>/10 characters minimum</div>
+      </div>
+
+      <div class="form-group">
+        <label>Category <span class="required">*</span></label>
+        <div class="category-dropdown" id="categoryDropdown">
+          <input type="text" id="categoryInput" placeholder="Search category" readonly>
+          <div class="category-options" id="categoryOptions">
+            <div class="category-option" data-value="home-services">🏠 Home Services</div>
+            <div class="category-option" data-value="design">🎨 Design & Creative</div>
+            <div class="category-option" data-value="tech">💻 Technology</div>
+            <div class="category-option" data-value="education">📚 Education & Tutoring</div>
+            <div class="category-option" data-value="health">🏥 Health & Wellness</div>
+            <div class="category-option" data-value="events">🎉 Events & Entertainment</div>
+            <div class="category-option" data-value="beauty">💅 Beauty & Personal Care</div>
+            <div class="category-option" data-value="automotive">🚗 Automotive</div>
+            <div class="category-option" data-value="photography">📸 Photography & Video</div>
+            <div class="category-option" data-value="writing">✍️ Writing & Content</div>
+            <div class="category-option" data-value="consulting">📊 Consulting</div>
+            <div class="category-option" data-value="fitness">🏋️ Fitness & Training</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Short Description</label>
+        <input type="text" id="shortDesc" placeholder="Brief one-liner about your bustle" maxlength="120">
+      </div>
+
+      <div class="form-group">
+        <label>Description <span class="required">*</span></label>
+        <textarea id="fullDesc" placeholder="Describe your bustle in detail" rows="5"></textarea>
+      </div>
+
+      <div class="form-group" id="keywordsGroup" style="display:none;">
+        <label>Keywords <span class="ai-badge">✨ AI Generated</span></label>
+        <div class="keywords-container" id="keywordsContainer"></div>
+      </div>
+    </div>
+
+    <!-- ========== STEP 2: Pricing & Duration ========== -->
+    <div class="form-content step-panel" id="step2" data-step="2">
+      <div class="section-header">
+        <h2>Pricing & Duration</h2>
+        <p>Set your rates</p>
+      </div>
+
+      <div class="form-group">
+        <label>Pricing Type <span class="required">*</span></label>
+        <div class="toggle-group" id="pricingTypeGroup">
+          <button class="toggle-btn active" data-value="fixed" type="button">
+            <span class="icon">💲</span> Fixed
+          </button>
+          <button class="toggle-btn" data-value="hourly" type="button">
+            <span class="icon">🕐</span> Hourly
+          </button>
+          <button class="toggle-btn" data-value="custom" type="button">
+            <span class="icon">👥</span> Custom
+          </button>
+        </div>
+        <div class="helper-text" id="pricingHelper">One-time project price</div>
+      </div>
+
+      <div class="form-group" id="fixedPriceGroup">
+        <label>Fixed Price (₹) <span class="required">*</span></label>
+        <input type="number" id="fixedPrice" placeholder="0.00" min="0" step="0.01">
+      </div>
+
+      <div class="form-group" id="hourlyRateGroup" style="display:none;">
+        <label>Hourly Rate (₹) <span class="required">*</span></label>
+        <input type="number" id="hourlyRate" placeholder="0.00" min="0" step="0.01">
+      </div>
+
+      <div class="form-group">
+        <label>Estimated Duration</label>
+        <div class="duration-grid">
+          <div class="duration-field">
+            <label>Days</label>
+            <input type="number" id="durationDays" placeholder="0" min="0">
+          </div>
+          <div class="duration-field">
+            <label>Hours</label>
+            <input type="number" id="durationHours" placeholder="0" min="0" max="23">
+          </div>
+          <div class="duration-field">
+            <label>Minutes</label>
+            <input type="number" id="durationMinutes" placeholder="0" min="0" max="59">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Service Location <span class="required">*</span></label>
+        <div class="toggle-group" id="serviceLocationGroup">
+          <button class="toggle-btn" data-value="online" type="button">
+            <span class="icon">💻</span> Online
+          </button>
+          <button class="toggle-btn active" data-value="onsite" type="button">
+            <span class="icon">📍</span> On-site
+          </button>
+          <button class="toggle-btn" data-value="both" type="button">
+            Both
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Max Parallel Bookings <span class="required">*</span></label>
+        <input type="number" id="maxBookings" value="1" min="1" max="20">
+        <div class="helper-text">How many bookings can you handle at the same time?</div>
+      </div>
+    </div>
+
+    <!-- ========== STEP 3: Payment Structure ========== -->
+    <div class="form-content step-panel" id="step3" data-step="3">
+      <div class="section-header">
+        <h2>Payment Structure</h2>
+        <p>You can set 100% advance payment or split between advance and milestones</p>
+      </div>
+
+      <div class="payment-card">
+        <div class="payment-card-header">
+          <h3>Advance Payment</h3>
+          <span class="percentage" id="advancePercentageDisplay">0%</span>
+        </div>
+        <p>Amount paid upfront when booking is confirmed</p>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Percentage (%) <span class="required">*</span></label>
+          <input type="number" id="advancePercentage" value="0" min="0" max="100">
+        </div>
+      </div>
+
+      <div class="milestone-header">
+        <h3>Milestones</h3>
+        <div class="milestone-badge">
+          <span class="badge badge-success" id="remainingBadge">100% remaining</span>
+          <span class="milestone-count" id="milestoneCount">0/3</span>
+        </div>
+      </div>
+
+      <p class="milestone-info">
+        Milestones are payments released after completing specific stages of work. They help protect both you and your seeker by ensuring payment is tied to progress.
+      </p>
+
+      <div id="milestonesContainer"></div>
+
+      <button class="add-milestone-btn" id="addMilestoneBtn" type="button">
+        + Add Milestone
+      </button>
+
+      <div class="payment-split-card" id="paymentSplitCard">
+        <div class="payment-split-header">
+          <h4>Total Payment Split</h4>
+          <span class="split-pct" id="totalSplitPercentage">0%</span>
+        </div>
+        <p class="split-info" id="splitInfo">Total is 0%. Add 100% more to reach 100%.</p>
+      </div>
+    </div>
+
+    <!-- ========== STEP 4: Final Details ========== -->
+    <div class="form-content step-panel" id="step4" data-step="4">
+      <div class="section-header">
+        <h2>Final Details</h2>
+        <p>Add images & location</p>
+      </div>
+
+      <div class="form-group">
+        <label>Bustle Images</label>
+        <div class="image-upload-area" id="imageUploadArea">
+          <span class="plus-icon">+</span>
+          <span>Add Image</span>
+        </div>
+        <p class="image-helper">Add photos to showcase your bustle (Max 5MB per image)</p>
+      </div>
+
+      <div class="form-group">
+        <label>What's Included (Optional)</label>
+        <div class="list-input-row">
+          <input type="text" id="includedInput" placeholder="e.g., Professional equipment included">
+          <button class="list-add-btn" id="addIncludedBtn" type="button">+</button>
+        </div>
+        <div class="list-items" id="includedList"></div>
+      </div>
+
+      <div class="form-group">
+        <label>What's Excluded (Optional)</label>
+        <div class="helper-text" style="margin-top:0;margin-bottom:8px;">Clarify what's not included in your bustle</div>
+        <div class="list-input-row">
+          <input type="text" id="excludedInput" placeholder="e.g., Travel expenses not included">
+          <button class="list-add-btn" id="addExcludedBtn" type="button">+</button>
+        </div>
+        <div class="list-items" id="excludedList"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Service Cities <span class="required">*</span></label>
+        <button class="service-cities-btn" id="serviceCitiesBtn" type="button">
+          <span class="location-icon">📍</span>
+          Select cities where you can provide service
+        </button>
+        <p class="cities-helper">Select cities where you can travel for onsite services</p>
+        <div class="city-tags" id="cityTags"></div>
+      </div>
+    </div>
+
+    <!-- ========== FOOTER BUTTONS ========== -->
+    <div class="footer" id="appFooter">
+      <button class="btn btn-secondary" id="backBtn" type="button" style="display:none;">Back</button>
+      <button class="btn btn-primary" id="continueBtn" type="button">Continue</button>
+    </div>
+  </div>
+
+  <!-- ========== AI CHAT MODAL ========== -->
+  <div class="modal-overlay" id="aiModal">
+    <div class="ai-modal">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-ai-avatar">🤖</div>
+          <div class="modal-header-info">
+            <h3>Bustler AI Assistant</h3>
+            <p>Powered by Gemini</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="modalCloseBtn" type="button">✕</button>
+      </div>
+
+      <!-- Modal Step Dots -->
+      <div class="modal-steps" id="modalSteps">
+        <div class="modal-step-dot active" data-q="0"></div>
+        <div class="modal-step-dot" data-q="1"></div>
+        <div class="modal-step-dot" data-q="2"></div>
+        <div class="modal-step-dot" data-q="3"></div>
+        <div class="modal-step-dot" data-q="4"></div>
+      </div>
+
+      <!-- Chat Area -->
+      <div class="chat-area" id="chatArea">
+        <!-- Messages will be injected here -->
+      </div>
+
+      <!-- Chat Input -->
+      <div class="chat-input-area" id="chatInputArea">
+        <textarea class="chat-input" id="chatInput" placeholder="Type your answer..." rows="1"></textarea>
+        <button class="chat-send-btn" id="chatSendBtn" type="button">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== GENERATING OVERLAY ========== -->
+  <div class="generating-overlay" id="generatingOverlay">
+    <div class="generating-card">
+      <div class="generating-spinner"></div>
+      <h3>Generating Your Bustle</h3>
+      <p>Our AI is crafting the perfect listing for you...</p>
+      <div class="generating-steps">
+        <div class="gen-step" id="genStep1">
+          <span class="gen-step-icon">⏳</span>
+          <span>Analyzing your service...</span>
+        </div>
+        <div class="gen-step" id="genStep2">
+          <span class="gen-step-icon">⏳</span>
+          <span>Writing compelling content...</span>
+        </div>
+        <div class="gen-step" id="genStep3">
+          <span class="gen-step-icon">⏳</span>
+          <span>Suggesting pricing & keywords...</span>
+        </div>
+        <div class="gen-step" id="genStep4">
+          <span class="gen-step-icon">⏳</span>
+          <span>Finalizing your bustle...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ERROR MODAL ========== -->
+  <div class="error-modal" id="errorModal">
+    <div class="error-card">
+      <div class="error-icon">😕</div>
+      <h3>Something went wrong</h3>
+      <p id="errorMessage">We couldn't generate your bustle. Please try again.</p>
+      <button class="btn btn-primary" id="errorDismissBtn" type="button">Try Again</button>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div class="toast toast-success" id="successToast">
+    <span>✅</span>
+    <span id="toastMessage">Bustle generated successfully!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
